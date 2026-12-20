@@ -1,0 +1,33 @@
+# 许可说明
+
+本仓库包含两类内容，分别适用不同许可。
+
+## 工具脚本与文档：MIT License
+
+`scripts/` 下的脚本、`references/` 下的文档、`SKILL.md`、`README.md`、`目标验收表.md`、`SUBMISSION.md` 及 `tests/` 下的测试说明，适用 MIT License：
+
+Copyright (c) 2026 art-pcb-eda-toolkit contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## 示例图案：CC BY-NC-SA 4.0（非商用）
+
+`tests/` 下作为输入素材的萨满徽记等图案为同人非商用示例，角色版权归权利人（暴雪娱乐）。这部分适用 CC BY-NC-SA 4.0：署名、非商用、相同方式共享。禁止商用。
+
+`tools/PCB_lightgraph_便携版.html` 为第三方开源工具（MIT），按其原始许可使用，见工具文件内声明。
