@@ -14,9 +14,19 @@ if T2 <= T1:
     sys.exit("错误：maskThreshold(t2) 必须大于 silkThreshold(t1)，否则开窗层为 0")
 os.makedirs(OUTDIR, exist_ok=True)
 
+def chromium_executable():
+    """优先用显式指定，其次用旧 Linux 路径，最后回退 Playwright 自带浏览器。"""
+    explicit = os.environ.get("PLAYWRIGHT_CHROMIUM_PATH")
+    if explicit and os.path.isfile(explicit):
+        return explicit
+    if os.path.isfile("/usr/bin/chromium"):
+        return "/usr/bin/chromium"
+    return None
+
+
 async def main():
     async with async_playwright() as p:
-        browser=await p.chromium.launch(headless=True, executable_path="/usr/bin/chromium",
+        browser=await p.chromium.launch(headless=True, executable_path=chromium_executable(),
             args=["--no-sandbox","--disable-gpu","--allow-file-access-from-files"])
         page=await (await browser.new_context()).new_page()
         await page.goto("file://"+HTML); await page.wait_for_timeout(1000)

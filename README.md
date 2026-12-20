@@ -43,6 +43,22 @@ pip install playwright
 playwright install chromium
 ```
 
+国内网络下载 Chromium 被拒时改用镜像：
+
+```bash
+PLAYWRIGHT_DOWNLOAD_HOST=https://cdn.npmmirror.com/binaries/playwright python3 -m playwright install chromium
+```
+
+Windows 上部分 Python 3.13 环境导入 NumPy 会报 `DLL load failed while importing _multiarray_umath`。换用能正常导入 NumPy 的解释器即可，`tests/run_all.sh` 支持用环境变量指定；浏览器路径也可用环境变量显式指定，避免脚本依赖 Linux 固定路径：
+
+```bash
+PYTHON="<可用的 python 可执行文件>" \
+PLAYWRIGHT_CHROMIUM_PATH="<chrome.exe 路径>" \
+bash tests/run_all.sh
+```
+
+预期结果：`PASS=7 FAIL=0`。`PLAYWRIGHT_CHROMIUM_PATH` 不设时脚本回退到 Playwright 自带浏览器。
+
 ## 快速开始
 
 ```bash

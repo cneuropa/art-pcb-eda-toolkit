@@ -1,6 +1,8 @@
 # 测试案例
 
-3 个案例覆盖工具链核心能力，全部可运行、可复现。每个案例给出输入、命令、预期结果。一键跑全部：`bash tests/run_all.sh`。
+3 个案例覆盖工具链核心能力，全部可运行、可复现。每个案例给出输入、命令、预期结果。一键跑全部：`bash tests/run_all.sh`，预期 `PASS=7 FAIL=0`。
+
+Windows 上可用 `PYTHON=<python 路径>` 指定能正常导入 NumPy 的解释器；`export_plg_layers.py` 通过 `PLAYWRIGHT_CHROMIUM_PATH` 指定 Chrome，未指定时回退到 Playwright 自带浏览器。守卫类测试会核对错误文案，脚本导入失败不再算作"守卫成功"。
 
 依赖安装见仓库根 README。案例 1 的自动导出需 Playwright，但**分层工具本身是单文件 HTML，双击即可用**，没有 Playwright 也能手动完成案例 1。案例 2、3 只需 numpy＋pillow（案例 2 的交叉脚本另需 scipy）。
 
