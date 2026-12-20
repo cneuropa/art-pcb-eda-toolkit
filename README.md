@@ -26,7 +26,7 @@
 
 ```bash
 # 1. 拉取仓库
-git clone <你的仓库地址>.git
+git clone https://github.com/cneuropa/art-pcb-eda-toolkit.git
 cd art-pcb-eda-toolkit
 
 # 2. Python 依赖（Python 3.9+）

@@ -59,7 +59,7 @@
 
 ### 片尾（15 秒）
 
-- 仓库地址＋参赛话题 `#嘉立创EDA AI生态热身赛`。
+- 仓库地址：https://github.com/cneuropa/art-pcb-eda-toolkit ＋参赛话题 `#嘉立创EDA AI生态热身赛`。
 - 字幕：知识产权归作者，同人非商用。
 
 ## 评委复现路径
