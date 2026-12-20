@@ -50,7 +50,7 @@ version: "1.4.0"
 9. **挂孔开孔**：定了挂孔就用 `scripts/make_mounting_hole.py` 在六图层上挖 NPTH 孔、孔周避铜、出钻孔规格 JSON 并自检孔壁无铜、孔不压天线。带天线务必核对脚本的"孔净空区原有铜"提示。见 `references/mounting-holes.md`。
 10. **挂载功能**：按选定功能套成熟电路模板。默认无电池，先确认感应取电的功率边界再布线；观赏灯画需电池，与无电池方案二选一。见 `references/functional-modules.md`。
 11. **DFM 校验＋双路交叉**：铜间距、丝印到开窗距离、铜岛、天线区避让、金面积占比、DRC。几何结论必须两路：`check_layers.py`（逐像素布尔）＋`cross_check.py`（连通域/形态学）都跑且一致；两者同为 PNG，须再叠 Gerber 路径（EDA 回读或板厂预览）才算完整交叉。见 `references/fab-notes.md`、`references/cross-validation.md`。
-12. **送 EDA 出文件**：按 `references/eda-cli.md` 在嘉立创 EDA 专业版里导入图层、放挂孔、跑 DRC、导出 Gerber/BOM/坐标；`ok:true` 不代表业务成功，必须回读返回值与磁盘产物。
+12. **送 EDA 出文件**：按 `references/eda-cli.md` 在嘉立创 EDA 专业版里导入图层、放挂孔、跑 DRC、导出 Gerber/BOM/坐标；写 JS 前按 `references/eda-api-quickref.md` 核对本机签名、枚举、单位与异步屏障；`ok:true` 不代表业务成功，必须回读返回值与磁盘产物。
 13. **产出交付**：工程文件＋ Gerber ZIP＋BOM＋下单说明＋README。见 `references/design-workflow.md` 第 6 节。
 14. **输出验证**：五层验证，前四层离线、第五层实物。用 `scripts/verify.sh` 跑规则、Gerber 完整性和电感计算。每层关键结论按 `references/cross-validation.md` 叠加独立路径，交付里标注证据等级 E1～E4 和当前停在哪层；单一路径的层要注明"未交叉"。见 `references/verification.md`。
 
@@ -97,7 +97,8 @@ version: "1.4.0"
 - `references/artistic-color.md`：三分支工艺路线、浮动调色板映射、丝印深浅双调、抖动算法选择、背光灯画。
 - `references/color-finishes.md`：沉金之外颜色——五种表面处理色卡、玫瑰金真相与三条实现路、付费 UV 彩印约束、GitHub 案例、选色速查。
 - `references/mounting-holes.md`：NPTH 钥匙链挂孔 DFM 参数、孔周避铜、NFC 天线避让、脚本用法、Gerber/下单要点、GitHub 案例。
-- `references/eda-cli.md`：嘉立创 EDA 专业版 CLI 命令、图层到 Gerber 流程、会话超时坑、ok:true 陷阱、社区工具；本沙箱无法实测。
+- `references/eda-cli.md`：嘉立创 EDA 专业版 CLI 命令、图层到 Gerber 流程、会话超时坑、ok:true 陷阱、社区工具；本机 4.1.128 已实测可用。
+- `references/eda-api-quickref.md`：API 四条铁律、文档状态门禁、异步写入屏障、图片转矢量图元、文件落盘与失败处置；与本机 `doc api` 冲突时以本机为准。
 - `references/cross-validation.md`：交叉验证制度——同源不算交叉原则、几何/电气/决策三层矩阵、差异处置、证据等级 E1～E4、与五层验证的关系。
 - `references/lightgraph-tool.md`：PCB_lightgraph 便携版一键分层、透明底填黑、T1/T2 阈值调参、层映射与验证衔接。
 - `references/lightgraph-mcp.md`：完整版本机 MCP 接入、工具表（ui_act/layers_export/app_state/preview_screenshot）、作交叉验证第二路径、Windows 桌面限制（沙箱无法实测）。

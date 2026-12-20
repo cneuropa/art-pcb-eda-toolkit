@@ -10,7 +10,7 @@
 - 需要专业版 4.1.70 或以上（教程门槛；官方文档以本机 `--help` 与 `doc` 输出为准）。以安装的客户端输出为权威，线上文档可能滞后。
 - **工作模式要选半离线或离线，不能选在线**。半离线是默认：编辑器本地跑，器件库仍需联网；`--target offline` 切全本地；在线模式固定不支持 CLI 所需的会话与桥接。之所以限制模式，是让客户端成为"执行＋呈现终端"，离线更安全。
 - Agent 要能执行命令行、读写工程文件。官方要求危险操作前先问用户，不要在存重要数据的机器上开"跳过所有权限"。
-- CLI 不直接导入图片到 PCB。官方文档没有图片导入 API；图层进板子靠 EDA 菜单"放置→图片"手工导入 SVG/PNG，或写 JS 画图元。本技能的六图层 PNG 走前者。
+- CLI 可通过 `eda.pcb_MathPolygon.convertImageToComplexPolygon` 把 PNG 描摹成矢量复杂多边形，再按层建图元；铜层与阻焊层只接受矢量轮廓。菜单"放置→图片"是可视化兜底。参数范围见 `eda-api-quickref.md`。
 - CLI 可调用 EDA 内置自动布线器（`startAutoRouting`），不必再导出 DSN 给 Freerouting 布完再导回，见"自动布线"节。
 - CLI 不支持 SPICE 仿真、不支持电磁／热仿真、不能导出 3D 光追图。这三项要手动或在外部工具做。
 - 浏览器版无法用；3D 光追预览要在客户端手动打开。
@@ -29,7 +29,7 @@
 | `lceda-pro --mcp stdio` | 作为本机 MCP server，Agent 当工具调，不必拼 shell 字符串 |
 | `lceda-pro --mcp http --port 3030 --token <t> --host 127.0.0.1` | HTTP 模式 MCP；超出 localhost 一律设 token |
 
-两种 MCP 模式操作的是同一个编辑器，和 shell 调用等价，只是入口不同。本沙箱无桌面客户端，三种方式都无法实测。
+两种 MCP 模式操作的是同一个编辑器，和 shell 调用等价，只是入口不同。本机已装专业版桌面客户端 4.1.128，`doctor`、`open`、`invoke` 与 `doc api` 均已实测可用；旧版写的"本环境无法实测"已作废。本机同时安装 `easyeda-gateway` 语义工具，优先走语义工具，CLI 用于图元级兜底。
 
 不确定命令名时用 `lceda-pro --search <关键词>`，查 API 用 `doc api --class-name <类名>`，查设计格式用 `doc format`。校验工程源文件用 `format validate --file P1.esch2`。
 
@@ -39,7 +39,7 @@
 
 1. 先探测：`lceda-pro doctor`，`connected:false` 就先打开客户端或跑 `open`。
 2. 打开工程：`lceda-pro open --path "C:/.../MyBoard.eprj3" --headless true`，记下返回的 `sessionId`。
-3. 手工导入图层：在 PCB 编辑器用"放置→图片"逐张导入六张 PNG，分到 F.Cu/F.Mask/F.SilkS 与 B 面三层，按工具约定设置反相与镜像（见 `lightgraph-tool.md` 层映射）。这一步 CLI 没有现成 API。
+3. 导入图层：优先调 `pcb_MathPolygon.convertImageToComplexPolygon` 把每张 PNG 描摹成矢量多边形，再按物理层建填充；参数与分块读取见 `eda-api-quickref.md`。菜单"放置→图片"作为可视化兜底。六张图分到 F.Cu/F.Mask/F.SilkS 与 B 面三层，按工具约定设置反相与镜像（见 `lightgraph-tool.md` 层映射）。
 4. 保存：`invoke --code "await eda.pcb_Document.save(); return true;"`。写 Source 数据后用 `waitForPersistReady`，跑 DRC 前用 `pcb_Document.save()` 加画布重建。
 5. DRC：`const passed=await eda.pcb_Drc.check(true,false,false); const detail=passed?null:await eda.pcb_Drc.checkDetailed();`。strict 传 true，脚本里界面参数传 false。装饰板要按 `fab-notes.md` 处理悬空走线、阻焊桥例外，但要跑一遍不关规则的严格 DRC 兜底。
 6. 导出制造文件，保存到项目目录内：
@@ -120,4 +120,4 @@ EDA CLI 替代的是 `verification.md` 第1层和第4层里"用 kicad-cli 做 DR
 - `Miyue.PcbCliTool`：离线命令行工具，无需浏览器或 EDA 客户端即可读写嘉立创文件夹工程，导出原理图 PDF、网表、BOM、Gerber、钻孔、贴片坐标，还能跑天线电磁仿真。有跨平台安装包。
 - `easyeda/easyeda-cli-mcp-feature-demo`：官方 AI 调用 CLI 的示例工程，四层徽章从零到 Gerber 全流程。
 
-本环境（Linux 无桌面客户端）无法运行上述任何 CLI，当前交付停在 PNG 图层中间态。要接 CLI，在装有专业版的机器上按本节流程操作，并把 DRC 报告和 Gerber 回读结果写回校验清单。
+本机已实测 CLI 可用，交付不再停在 PNG 中间态；判断依据以 `doctor`、`doc api` 返回与磁盘产物为准，不沿用旧文档的环境描述。每次导入、导出后把 DRC 报告和 Gerber 回读结果写回校验清单。
