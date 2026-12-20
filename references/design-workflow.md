@@ -83,7 +83,7 @@
 
 ## 7. 送 EDA 出 Gerber
 
-见 `eda-cli.md`。在装有嘉立创 EDA 专业版桌面客户端的机器上，导入六图层、放挂孔、跑严格 DRC、导出 Gerber/BOM/坐标。检查每一条命令返回值的业务字段和磁盘产物，`ok:true` 不算成功。本沙箱无桌面客户端，不能实跑，这一步交给用户本机或后续环境。
+见 `eda-cli.md` 与 `eda-api-quickref.md`。在装有嘉立创 EDA 专业版桌面客户端的机器上，导入六图层、放挂孔、跑严格 DRC、导出 Gerber/BOM/坐标。检查每一条命令返回值的业务字段和磁盘产物，`ok:true` 不算成功。本机 4.1.128 已于 2026-12-20 实跑通过（六图层导入、DRC 零违规、Gerber 回读），复现脚本在参赛仓库 `art-pcb-eda-toolkit/eda-run/`；注意 `PCB_PrimitiveImage.create` 的 y 是图元底边锚点、板框需外扩 20mil 两个坐标坑。
 
 ## 8. 产出交付
 

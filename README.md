@@ -78,16 +78,16 @@ python3 scripts/make_mounting_hole.py tests/case3_mounting_hole/input /tmp/hole_
 
 ## 当前证据等级与诚实边界
 
-本工具链目前达到 **E2（设计态双路一致）**：
+本工具链目前达到 **E3（EDA 导出＋Gerber 回读一致）**：
 
 | 等级 | 状态 | 说明 |
 |---|---|---|
 | E1 单一路径 | 已过 | 单个脚本／预览已产出 |
-| E2 双路交叉一致 | **当前** | 几何用两套独立实现互证，数值一致 |
-| E3 EDA 导出＋Gerber 回读 | 部分 | `references/eda-cli.md` 写明接入方法，CLI 仅在 Windows 桌面客户端可用，当前开发环境为 Linux，**尚未实跑** |
+| E2 双路交叉一致 | 已过 | 几何用两套独立实现互证，数值一致 |
+| E3 EDA 导出＋Gerber 回读 | **当前** | 2026-12-20 本机嘉立创 EDA 4.1.128 实跑：六图层导入、严格 DRC 零违规、Gerber 导出回读。见 `../wow-shaman-gift/06-文档/EDA实跑报告.md` 与 `eda-run/` |
 | E4 板厂 DFM／实物 | 未做 | 实物验证留给打样后 |
 
-**必须说清**：本仓库的产出是六图层 PNG 中间态，不是 Gerber。`ok:true` 只代表脚本执行完，DRC 读 `value.passed`、导出读布尔返回值和磁盘产物。任何"验证通过"的声明都要写明等级和停在哪层。详见 `references/cross-validation.md` 与 `references/verification.md`。
+**必须说清**：本仓库已有真实 Gerber（`../wow-shaman-gift/04-Gerber/ShamanCard_Gerber.zip`），但板上无元件封装，天线/门禁电气功能属 E4/E5 未验证。`ok:true` 只代表脚本执行完，DRC 读 `value.passed`、导出读布尔返回值和磁盘产物。任何"验证通过"的声明都要写明等级和停在哪层。详见 `references/cross-validation.md` 与 `references/verification.md`。
 
 ## 目录结构
 
